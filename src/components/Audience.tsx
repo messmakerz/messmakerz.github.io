@@ -19,6 +19,7 @@ const bars = [
   { label: "2023", value: 6, color: "var(--border-strong)" },
   { label: "2024", value: 8, color: "var(--red)" },
   { label: "2025", value: 12, color: "var(--text)" },
+  { label: "2026", value: 11, color: "var(--red)" },
 ];
 const MAX = Math.max(...bars.map((b) => b.value));
 
@@ -97,7 +98,11 @@ export default function Audience() {
                 <span style={{ fontFamily: "var(--font-display)", fontSize: "0.85rem", fontWeight: 300, color: "var(--text-muted)" }}>
                   <span ref={(el) => { valuesRef.current[i] = el; }}>0</span>
                 </span>
-                <div ref={(el) => { barsRef.current[i] = el; }} style={{ width: "100%", height: `${(bar.value / MAX) * 100}%`, backgroundColor: bar.color, transformOrigin: "bottom" }} />
+                {/* Track: takes the space left after the value and label, so a bar's
+                    percentage resolves against it instead of being shrunk to fit. */}
+                <div className="relative w-full flex-1 min-h-0">
+                  <div ref={(el) => { barsRef.current[i] = el; }} style={{ position: "absolute", bottom: 0, left: 0, width: "100%", height: `${(bar.value / MAX) * 100}%`, backgroundColor: bar.color, transformOrigin: "bottom" }} />
+                </div>
                 <span style={{ fontFamily: "var(--font-display)", fontSize: "0.62rem", letterSpacing: "0.1em", color: "var(--text-subtle)" }}>{bar.label}</span>
               </div>
             ))}
