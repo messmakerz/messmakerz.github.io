@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { value: "55%", label: "Female audience" },
-  { value: "26", label: "Events produced" },
+  { value: "37", label: "Events produced" },
   { value: "3,800+", label: "Tickets sold" },
   { value: "29.7", label: "Average age" },
 ];
